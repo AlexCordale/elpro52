@@ -24,7 +24,7 @@ const frames = [
 const mechs = ["Выключатель", "Розетка", "Диммер", "USB", "Сенсор"];
 
 function Page() {
-  const [frame, setFrame] = useState(frames[0]);
+  const [frame, setFrame] = useState(frames[0]!);
   const [posts, setPosts] = useState(2);
   const [items, setItems] = useState<string[]>(["Выключатель", "Розетка"]);
   const setSlot = (i: number, v: string) => setItems((a) => { const b = [...a]; b[i] = v; return b; });
