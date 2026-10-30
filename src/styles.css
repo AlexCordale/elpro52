@@ -68,25 +68,25 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.83 0.09 85);
-  --foreground: oklch(0.13 0.005 80);
-  --card: oklch(0.88 0.07 88);
-  --card-foreground: oklch(0.13 0.005 80);
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.95 0.008 85);
+  --card: oklch(0.19 0 0);
+  --card-foreground: oklch(0.95 0.008 85);
   --popover: oklch(0.16 0.006 80);
   --popover-foreground: oklch(0.9 0.06 88);
-  --primary: oklch(0.13 0.005 80);
-  --primary-foreground: oklch(0.86 0.09 86);
+  --primary: oklch(0.93 0.012 85);
+  --primary-foreground: oklch(0.13 0 0);
   --secondary: oklch(0.16 0.006 80);
   --secondary-foreground: oklch(0.88 0.08 86);
-  --muted: oklch(0.78 0.08 83);
-  --muted-foreground: oklch(0.32 0.03 75);
+  --muted: oklch(0.24 0 0);
+  --muted-foreground: oklch(0.74 0.01 85);
   --accent: oklch(0.72 0.13 78);
   --accent-foreground: oklch(0.13 0.005 80);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.13 0.005 80 / 22%);
-  --input: oklch(0.13 0.005 80 / 35%);
-  --ring: oklch(0.13 0.005 80);
+  --border: oklch(1 0 0 / 20%);
+  --input: oklch(1 0 0 / 30%);
+  --ring: oklch(0.9 0.06 85);
   --gold: oklch(0.78 0.12 82);
   --gold-bright: oklch(0.9 0.12 90);
   --ink: oklch(0.13 0.005 80);
@@ -121,7 +121,7 @@
 }
 
 @layer base {
-  body { font-family: var(--font-sans); background-image: var(--gradient-gold); background-attachment: fixed; }
+  body { font-family: var(--font-sans); }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 }
 
@@ -224,7 +224,7 @@
 }
 
 .hero-switch:active .hero-switch-face { transform: scale(0.98); }
-.hero-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 9px; }
+.hero-switch:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 9px; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-switch::before, .hero-switch-face { transition: none; }
@@ -236,15 +236,64 @@
   overflow: hidden;
   background-image: var(--gradient-ink);
   color: var(--secondary-foreground);
+  border: 1px solid oklch(0.86 0.12 85 / 90%);
+  box-shadow:
+    inset 0 0 2px oklch(0.99 0.05 90 / 90%),
+    inset 0 0 12px oklch(0.8 0.12 80 / 12%),
+    0 0 3px oklch(0.97 0.1 85 / 70%),
+    0 0 12px oklch(0.86 0.13 80 / 25%),
+    0 0 24px oklch(0.78 0.12 75 / 10%);
   transition: color .5s, box-shadow .5s, transform .5s;
   &::before {
     content: ""; position: absolute; inset: 0;
     background: radial-gradient(circle at 50% 0%, var(--gold-bright), var(--gold) 45%, transparent 75%);
     opacity: 0; transition: opacity .5s;
   }
-  &:hover { color: var(--ink); box-shadow: var(--shadow-glow); transform: translateY(-3px); }
+  &:hover { color: var(--ink); box-shadow: 0 0 4px var(--gold-bright), 0 0 20px oklch(0.86 0.13 80 / 45%); transform: translateY(-3px); }
   &:hover::before { opacity: 1; }
+  &:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 5px; }
 }
 
 @keyframes current { to { stroke-dashoffset: -400; } }
 @utility wire-current { stroke-dasharray: 40 360; animation: current 4s linear infinite; }
+
+/* Keep the social panel quiet; each contact has its own light. */
+.social-tile:hover {
+  color: var(--secondary-foreground);
+  transform: none;
+  box-shadow:
+    inset 0 0 2px oklch(0.99 0.05 90 / 90%),
+    inset 0 0 12px oklch(0.8 0.12 80 / 12%),
+    0 0 3px oklch(0.97 0.1 85 / 70%),
+    0 0 12px oklch(0.86 0.13 80 / 25%),
+    0 0 24px oklch(0.78 0.12 75 / 10%);
+}
+.social-tile:hover::before { opacity: 0; }
+.journey-circle {
+  transition: background-color .4s, color .4s, box-shadow .4s, transform .4s;
+}
+.journey-circle:hover {
+  color: var(--ink);
+  background: radial-gradient(circle at 40% 25%, var(--gold-bright), var(--gold));
+  border-color: var(--gold-bright);
+  box-shadow:
+    inset 0 0 3px oklch(0.99 0.05 90 / 90%),
+    0 0 5px var(--gold-bright),
+    0 0 20px oklch(0.86 0.13 80 / 45%);
+  transform: translateY(-3px);
+}
+.work-photo {
+  border: 1px solid oklch(0.86 0.12 85 / 90%);
+  box-shadow:
+    inset 0 0 2px oklch(0.99 0.05 90 / 90%),
+    0 0 3px oklch(0.97 0.1 85 / 70%),
+    0 0 12px oklch(0.86 0.13 80 / 25%),
+    0 0 24px oklch(0.78 0.12 75 / 10%);
+}
+.social-circle:hover, .social-circle:focus-visible {
+  color: var(--ink);
+  border-color: var(--gold-bright);
+  background: radial-gradient(circle at 40% 30%, var(--gold-bright), var(--gold));
+  box-shadow: 0 0 5px var(--gold-bright), 0 0 16px oklch(0.86 0.13 80 / 55%);
+  outline: none;
+}

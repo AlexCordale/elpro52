@@ -1,5 +1,5 @@
 import { useState } from "react";
-import roomEmpty from "@/assets/room-empty.jpg";
+import roomEmpty from "@/assets/room-empty-plaster.jpg";
 import roomLit from "@/assets/room-lit.jpg";
 import { Logo } from "./Logo";
 
@@ -33,17 +33,17 @@ export function Hero() {
       </div>
 
       <div
-        className="group relative aspect-[10/7] overflow-hidden rounded-lg border border-ink/30 shadow-card [perspective:1200px]"
+        className="relative aspect-[10/7] overflow-hidden rounded-lg border border-ink/30 shadow-card"
         onClick={() => setOn((v) => !v)}
       >
-        <div className="absolute inset-0 transition-transform duration-[1500ms] [transform:rotateY(-6deg)_scale(1.08)] group-hover:[transform:rotateY(0deg)_scale(1.04)]">
-          <img src={roomEmpty} alt="Пустая комната после стройки" width={1280} height={896} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0">
+          <img src={roomEmpty} alt="Та же комната со светлой чистовой штукатуркой" width={1500} height={1049} className="absolute inset-0 h-full w-full object-cover" />
           <img
             src={roomLit}
             alt="Комната с дизайнерским светом и умным домом"
             width={1280}
             height={896}
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1400ms] ${on ? "opacity-100 [filter:brightness(1)]" : "opacity-0 [filter:brightness(2)]"}`}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] motion-reduce:transition-none ${on ? "opacity-100" : "opacity-0"}`}
           />
         </div>
         {!on && (
@@ -60,8 +60,8 @@ export function Wire() {
   const d = "M0,40 C200,0 380,10 560,40 S900,90 1200,50";
   return (
     <svg viewBox="0 0 1200 90" preserveAspectRatio="none" className="block h-16 w-full" aria-hidden>
-      <path d={d} fill="none" stroke="var(--ink)" strokeWidth="2" />
-      <path d={d} fill="none" stroke="var(--ink)" strokeWidth="1" transform="translate(0,6)" opacity=".5" />
+      <path d={d} fill="none" stroke="var(--muted-foreground)" strokeWidth="2" />
+      <path d={d} fill="none" stroke="var(--muted-foreground)" strokeWidth="1" transform="translate(0,6)" opacity=".5" />
       <path d={d} fill="none" stroke="var(--gold-bright)" strokeWidth="3" className="wire-current" />
     </svg>
   );

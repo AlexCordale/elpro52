@@ -1,12 +1,16 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight, Mail, Send, MessageCircle, Phone, Star } from "lucide-react";
+import AutoScroll from "embla-carousel-auto-scroll";
+import { Mail, Send, MessageCircle, Phone, Star } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LeadDialog } from "./LeadDialog";
 import interior from "@/assets/interior.jpg";
 import roomLit from "@/assets/room-lit.jpg";
 import partners from "@/assets/partners-bg.jpg";
+import worksLounge from "@/assets/works-lounge.jpg";
+import worksKitchen from "@/assets/works-kitchen.jpg";
+import worksBedroom from "@/assets/works-bedroom.jpg";
 
 export function About() {
   return (
@@ -56,10 +60,10 @@ export function Tiles() {
       <button type="button" onClick={() => setOpen(true)} className={tileCls}>
         <span className="relative">Хочу получить лучшие условия</span>
       </button>
-      <div className={`${tileCls} grid grid-cols-2 place-items-center gap-2`}>
+      <div className={`${tileCls} social-tile grid grid-cols-2 place-items-center gap-2`}>
         {socials.map((s) => (
           <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}
-            className="relative grid h-11 w-11 place-items-center rounded-full border border-current transition hover:scale-110">
+            className="social-circle relative grid h-11 w-11 place-items-center rounded-full border border-current transition hover:scale-110">
             {s.icon}
           </a>
         ))}
@@ -104,7 +108,7 @@ export function Journey() {
         <div className="absolute left-0 right-0 top-6 hidden h-px bg-gold/50 md:block" />
         {steps.map((s, i) => (
           <li key={s} className="relative flex gap-4 md:flex-col md:items-center md:text-center">
-            <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full border border-gold bg-ink font-display text-gold-bright">
+            <span className="journey-circle relative grid h-12 w-12 shrink-0 place-items-center rounded-full border border-gold bg-ink font-display text-gold-bright">
               {i + 1}
             </span>
             <span className="text-sm">{s}</span>
@@ -176,27 +180,70 @@ export function Faq() {
   );
 }
 
-const works = [roomLit, interior, partners, roomLit, interior, partners, roomLit];
+const works = [
+  { src: roomLit, alt: "Гостиная с панорамными окнами и кольцевыми светильниками" },
+  { src: interior, alt: "Обеденная зона с дизайнерскими подвесными светильниками" },
+  { src: partners, alt: "Современный интерьер с архитектурным освещением" },
+  { src: worksLounge, alt: "Светлая гостиная с видом на сад и стеклянными светильниками" },
+  { src: worksKitchen, alt: "Кухня с каменным островом и тёплой подсветкой" },
+  { src: worksBedroom, alt: "Спальня с мягкой подсветкой и видом на горы" },
+];
 
 export function Works() {
-  const [ref, api] = useEmblaCarousel({ loop: true, align: "start" });
-  const prev = useCallback(() => api?.scrollPrev(), [api]);
-  const next = useCallback(() => api?.scrollNext(), [api]);
+  const [autoScroll] = useState(() => AutoScroll({
+    speed: 0.45,
+    startDelay: 0,
+    playOnInit: false,
+    stopOnInteraction: true,
+    stopOnFocusIn: false,
+  }));
+  const [ref, api] = useEmblaCarousel({ loop: true, align: "start", duration: 80 }, [autoScroll]);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPaused(motion.matches);
+    update();
+    motion.addEventListener("change", update);
+    return () => motion.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => {
+      if (paused || hovered || focused || document.hidden) autoScroll.stop();
+      else autoScroll.play(0);
+    };
+    const resumeAfterDrag = () => {
+      if (!paused && !hovered && !focused && !document.hidden) autoScroll.play(600);
+    };
+    sync();
+    api.on("reInit", sync).on("pointerUp", resumeAfterDrag);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      api.off("reInit", sync).off("pointerUp", resumeAfterDrag);
+      document.removeEventListener("visibilitychange", sync);
+      autoScroll.stop();
+    };
+  }, [api, autoScroll, paused, hovered, focused]);
   return (
     <Panel title="Наши работы">
-      <div className="relative">
+      <div className="relative"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocusCapture={() => setFocused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+        }}
+      >
         <div ref={ref} className="overflow-hidden">
           <div className="flex">
-            {works.map((src, i) => (
-              <div key={i} className="min-w-0 shrink-0 grow-0 basis-full pr-4 sm:basis-1/2 lg:basis-1/3">
-                <img src={src} alt={`Работа ${i + 1}`} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
+            {works.map(({ src, alt }) => (
+              <div key={src} className="min-w-0 shrink-0 grow-0 basis-full px-3 py-4 sm:basis-1/2 lg:basis-1/3">
+                <img src={src} alt={alt} width={1536} height={1024} loading="lazy" className="work-photo aspect-[4/3] w-full rounded-lg object-cover" />
               </div>
             ))}
           </div>
-        </div>
-        <div className="mt-4 flex justify-end gap-2">
-          <button onClick={prev} aria-label="Назад" className="grid h-10 w-10 place-items-center rounded-full border border-gold/60 hover:bg-gold hover:text-ink"><ChevronLeft className="h-5 w-5" /></button>
-          <button onClick={next} aria-label="Вперёд" className="grid h-10 w-10 place-items-center rounded-full border border-gold/60 hover:bg-gold hover:text-ink"><ChevronRight className="h-5 w-5" /></button>
         </div>
       </div>
       <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-gold/25 pt-8 md:flex-row">
