@@ -9,7 +9,7 @@ export function LeadDialog({ open, onOpenChange }: { open: boolean; onOpenChange
   const [sending, setSending] = useState(false);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-gold/40 bg-card">
+      <DialogContent className="border-gold/40 bg-popover">
         <DialogHeader>
           <DialogTitle className="font-display text-xl leading-snug">
             Отправьте Ваши контакты для связи и напишите какие условия Вам нужны

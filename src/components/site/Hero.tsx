@@ -4,17 +4,17 @@ import roomLit from "@/assets/room-lit.jpg";
 import { Logo } from "./Logo";
 
 export function Hero() {
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(true);
   return (
-    <header className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pt-10 pb-4 md:grid-cols-[1fr_auto_minmax(0,1.1fr)]">
-      <div>
+    <header className="interior-hero relative mx-auto grid max-w-7xl items-center gap-10 px-6 pt-10 pb-4">
+      <div className="hero-brand">
         <Logo size="lg" />
         <p className="mt-4 max-w-md text-sm uppercase tracking-[0.3em] text-muted-foreground">
           Электротехника · Свет · Умный дом
         </p>
       </div>
 
-      <div className="flex flex-col items-center gap-5">
+      <div className="hero-control flex flex-col items-center gap-5">
         <button
           type="button"
           role="switch"
@@ -33,8 +33,7 @@ export function Hero() {
       </div>
 
       <div
-        className="group relative aspect-[10/7] overflow-hidden rounded-lg border border-ink/30 shadow-card [perspective:1200px]"
-        onClick={() => setOn((v) => !v)}
+        className="hero-room group relative aspect-[10/7] w-full overflow-hidden rounded-lg shadow-card [perspective:1200px]"
       >
         <div className="absolute inset-0 transition-transform duration-[1500ms] [transform:rotateY(-6deg)_scale(1.08)] group-hover:[transform:rotateY(0deg)_scale(1.04)]">
           <img src={roomEmpty} alt="Пустая комната после стройки" width={1280} height={896} className="absolute inset-0 h-full w-full object-cover" />
@@ -51,6 +50,12 @@ export function Hero() {
             Нажмите выключатель
           </span>
         )}
+        <button
+          type="button"
+          aria-label={on ? "Выключить свет в комнате" : "Включить свет в комнате"}
+          onClick={() => setOn((v) => !v)}
+          className="absolute inset-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold-bright"
+        />
       </div>
     </header>
   );
@@ -60,8 +65,8 @@ export function Wire() {
   const d = "M0,40 C200,0 380,10 560,40 S900,90 1200,50";
   return (
     <svg viewBox="0 0 1200 90" preserveAspectRatio="none" className="block h-16 w-full" aria-hidden>
-      <path d={d} fill="none" stroke="var(--ink)" strokeWidth="2" />
-      <path d={d} fill="none" stroke="var(--ink)" strokeWidth="1" transform="translate(0,6)" opacity=".5" />
+      <path d={d} fill="none" stroke="var(--foreground)" strokeWidth="2" opacity=".65" />
+      <path d={d} fill="none" stroke="var(--foreground)" strokeWidth="1" transform="translate(0,6)" opacity=".25" />
       <path d={d} fill="none" stroke="var(--gold-bright)" strokeWidth="3" className="wire-current" />
     </svg>
   );

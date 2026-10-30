@@ -10,7 +10,7 @@ import partners from "@/assets/partners-bg.jpg";
 
 export function About() {
   return (
-    <section className="mx-auto grid max-w-7xl overflow-hidden rounded-lg border border-ink/30 bg-card shadow-card md:grid-cols-2">
+    <section className="interior-panel mx-auto grid max-w-7xl overflow-hidden rounded-lg bg-card shadow-card md:grid-cols-2">
       <div className="flex flex-col justify-center gap-6 p-8 md:p-14">
         <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">О компании</p>
         <h2 className="text-3xl font-bold md:text-4xl">Есть идея дизайна? Расскажите нам — мы её воплотим.</h2>
@@ -212,7 +212,7 @@ export function Works() {
 export function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mx-auto max-w-7xl px-6">
-      <div className="rounded-lg bg-ink-gradient p-8 text-secondary-foreground shadow-card md:p-12">
+      <div className="interior-panel rounded-lg bg-card p-8 text-secondary-foreground shadow-card md:p-12">
         <h2 className="mb-8 text-2xl font-bold text-gold-bright md:text-3xl">{title}</h2>
         {children}
       </div>
