@@ -14,18 +14,20 @@ export function Hero() {
         </p>
       </div>
 
-      <div className="flex flex-col items-center gap-3">
+      <div className="flex flex-col items-center gap-5">
         <button
           type="button"
           role="switch"
           aria-checked={on}
-          aria-label="Включить свет"
+          aria-label={on ? "Выключить свет" : "Включить свет"}
           onClick={() => setOn((v) => !v)}
-          className={`relative h-20 w-14 rounded-md border border-ink/40 bg-card shadow-card transition ${on ? "shadow-glow" : ""}`}
+          className="hero-switch"
         >
-          <span
-            className={`absolute left-1/2 h-8 w-8 -translate-x-1/2 rounded-sm bg-ink transition-all duration-300 ${on ? "top-2" : "top-10"}`}
-          />
+          <span className="hero-switch-face" aria-hidden="true">
+            <span className="hero-switch-inset">
+              <span className="hero-switch-knob" />
+            </span>
+          </span>
         </button>
         <span className="font-display text-sm font-semibold">Реализуй свои идеи!</span>
       </div>
@@ -44,9 +46,11 @@ export function Hero() {
             className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1400ms] ${on ? "opacity-100 [filter:brightness(1)]" : "opacity-0 [filter:brightness(2)]"}`}
           />
         </div>
-        <span className="absolute bottom-3 left-3 rounded-sm bg-ink/80 px-2 py-1 text-xs text-gold-bright">
-          {on ? "Свет включён" : "Нажмите выключатель"}
-        </span>
+        {!on && (
+          <span className="absolute bottom-3 left-3 rounded-sm bg-ink/80 px-2 py-1 text-xs text-gold-bright">
+            Нажмите выключатель
+          </span>
+        )}
       </div>
     </header>
   );
