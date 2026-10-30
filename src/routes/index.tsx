@@ -1,24 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero, Wire } from "@/components/site/Hero";
+import { About, Tiles, Stats, Journey, Reviews, Faq, Works, Footer } from "@/components/site/Sections";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "ЭлектроПро — дизайнерский свет, электрика и умный дом" },
+      { name: "description", content: "Подбор электроустановочных изделий, дизайнерского света и умного дома. Аудит проекта, монтаж и наладка." },
+      { property: "og:title", content: "ЭлектроПро — реализуй свои идеи" },
+      { property: "og:description", content: "Свет, электрика и автоматизация для частных клиентов и дизайнеров." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="space-y-12 pb-4">
+      <div>
+        <Hero />
+        <Wire />
+      </div>
+      <div className="px-6"><About /></div>
+      <Tiles />
+      <Stats />
+      <Journey />
+      <Reviews />
+      <Faq />
+      <Works />
+      <Footer />
     </div>
   );
 }
