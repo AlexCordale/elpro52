@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DizajnerskijSvetRouteImport } from './routes/dizajnerskij-svet'
+import { Route as KonfiguratorRouteImport } from './routes/konfigurator'
+import { Route as PartneramRouteImport } from './routes/partneram'
+import { Route as RozetkiIVyklyuchateliRouteImport } from './routes/rozetki-i-vyklyuchateli'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DizajnerskijSvetRoute = DizajnerskijSvetRouteImport.update({
+  id: '/dizajnerskij-svet',
+  path: '/dizajnerskij-svet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KonfiguratorRoute = KonfiguratorRouteImport.update({
+  id: '/konfigurator',
+  path: '/konfigurator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartneramRoute = PartneramRouteImport.update({
+  id: '/partneram',
+  path: '/partneram',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RozetkiIVyklyuchateliRoute = RozetkiIVyklyuchateliRouteImport.update({
+  id: '/rozetki-i-vyklyuchateli',
+  path: '/rozetki-i-vyklyuchateli',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dizajnerskij-svet': typeof DizajnerskijSvetRoute
+  '/konfigurator': typeof KonfiguratorRoute
+  '/partneram': typeof PartneramRoute
+  '/rozetki-i-vyklyuchateli': typeof RozetkiIVyklyuchateliRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dizajnerskij-svet': typeof DizajnerskijSvetRoute
+  '/konfigurator': typeof KonfiguratorRoute
+  '/partneram': typeof PartneramRoute
+  '/rozetki-i-vyklyuchateli': typeof RozetkiIVyklyuchateliRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dizajnerskij-svet': typeof DizajnerskijSvetRoute
+  '/konfigurator': typeof KonfiguratorRoute
+  '/partneram': typeof PartneramRoute
+  '/rozetki-i-vyklyuchateli': typeof RozetkiIVyklyuchateliRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dizajnerskij-svet'
+    | '/konfigurator'
+    | '/partneram'
+    | '/rozetki-i-vyklyuchateli'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dizajnerskij-svet'
+    | '/konfigurator'
+    | '/partneram'
+    | '/rozetki-i-vyklyuchateli'
+  id:
+    | '__root__'
+    | '/'
+    | '/dizajnerskij-svet'
+    | '/konfigurator'
+    | '/partneram'
+    | '/rozetki-i-vyklyuchateli'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DizajnerskijSvetRoute: typeof DizajnerskijSvetRoute
+  KonfiguratorRoute: typeof KonfiguratorRoute
+  PartneramRoute: typeof PartneramRoute
+  RozetkiIVyklyuchateliRoute: typeof RozetkiIVyklyuchateliRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dizajnerskij-svet': {
+      id: '/dizajnerskij-svet'
+      path: '/dizajnerskij-svet'
+      fullPath: '/dizajnerskij-svet'
+      preLoaderRoute: typeof DizajnerskijSvetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/konfigurator': {
+      id: '/konfigurator'
+      path: '/konfigurator'
+      fullPath: '/konfigurator'
+      preLoaderRoute: typeof KonfiguratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partneram': {
+      id: '/partneram'
+      path: '/partneram'
+      fullPath: '/partneram'
+      preLoaderRoute: typeof PartneramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rozetki-i-vyklyuchateli': {
+      id: '/rozetki-i-vyklyuchateli'
+      path: '/rozetki-i-vyklyuchateli'
+      fullPath: '/rozetki-i-vyklyuchateli'
+      preLoaderRoute: typeof RozetkiIVyklyuchateliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DizajnerskijSvetRoute: DizajnerskijSvetRoute,
+  KonfiguratorRoute: KonfiguratorRoute,
+  PartneramRoute: PartneramRoute,
+  RozetkiIVyklyuchateliRoute: RozetkiIVyklyuchateliRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
